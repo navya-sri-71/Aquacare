@@ -1,0 +1,868 @@
+/* =====================================================
+   BASIC RESET
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+
+    font-family: Arial, sans-serif;
+
+    background: #f3f8fa;
+
+    color: #18324a;
+
+}
+
+
+
+/* =====================================================
+   SIDEBAR
+===================================================== */
+
+.sidebar {
+
+    position: fixed;
+
+    left: 0;
+    top: 0;
+
+    width: 240px;
+
+    height: 100vh;
+
+    background: #0b2940;
+
+    color: white;
+
+    padding: 30px 20px;
+
+}
+
+
+.logo {
+
+    font-size: 27px;
+
+    font-weight: bold;
+
+}
+
+
+.tagline {
+
+    color: #9fc5d8;
+
+    font-size: 13px;
+
+    margin-top: 6px;
+
+}
+
+
+nav {
+
+    margin-top: 40px;
+
+}
+
+
+.nav-button {
+
+    width: 100%;
+
+    border: none;
+
+    background: transparent;
+
+    color: #c9dce5;
+
+    text-align: left;
+
+    padding: 14px;
+
+    margin-bottom: 8px;
+
+    border-radius: 10px;
+
+    font-size: 15px;
+
+    cursor: pointer;
+
+}
+
+
+.nav-button:hover {
+
+    background: #11647c;
+
+    color: white;
+
+}
+
+
+.nav-button.active {
+
+    background: #1597b8;
+
+    color: white;
+
+}
+
+
+
+/* =====================================================
+   MAIN CONTENT
+===================================================== */
+
+.main-content {
+
+    margin-left: 240px;
+
+    padding: 35px;
+
+    min-height: 100vh;
+
+}
+
+
+
+/* =====================================================
+   PAGE SYSTEM
+===================================================== */
+
+.page {
+
+    display: none;
+
+}
+
+
+.page.active-page {
+
+    display: block;
+
+}
+
+
+
+/* =====================================================
+   TOP BAR
+===================================================== */
+
+.topbar {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+}
+
+
+.topbar h1 {
+
+    font-size: 30px;
+
+}
+
+
+.topbar p {
+
+    color: #71808d;
+
+    margin-top: 7px;
+
+}
+
+
+.online-status {
+
+    background: white;
+
+    padding: 12px 18px;
+
+    border-radius: 30px;
+
+    box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+
+}
+
+
+.online-status span {
+
+    display: inline-block;
+
+    width: 10px;
+
+    height: 10px;
+
+    background: #2eb872;
+
+    border-radius: 50%;
+
+    margin-right: 7px;
+
+}
+
+
+
+/* =====================================================
+   PAGE HEADING
+===================================================== */
+
+.page-heading {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-top: 35px;
+
+    margin-bottom: 18px;
+
+}
+
+
+.page-heading p {
+
+    color: #71808d;
+
+    margin-top: 5px;
+
+}
+
+
+select {
+
+    padding: 11px 15px;
+
+    border: 1px solid #d4e1e7;
+
+    border-radius: 8px;
+
+    background: white;
+
+    color: #18324a;
+
+}
+
+
+
+/* =====================================================
+   HEALTH CARD
+===================================================== */
+
+.health-card {
+
+    background: linear-gradient(
+        135deg,
+        #087e9e,
+        #16a6bd
+    );
+
+    color: white;
+
+    padding: 30px;
+
+    border-radius: 18px;
+
+    margin-bottom: 22px;
+
+}
+
+
+.health-title {
+
+    font-size: 13px;
+
+    letter-spacing: 2px;
+
+    opacity: 0.8;
+
+}
+
+
+.health-score {
+
+    font-size: 50px;
+
+    font-weight: bold;
+
+    margin-top: 5px;
+
+}
+
+
+.health-score small {
+
+    font-size: 20px;
+
+    opacity: 0.7;
+
+}
+
+
+.health-card h3 {
+
+    margin-top: 5px;
+
+}
+
+
+.health-card p:last-child {
+
+    margin-top: 8px;
+
+    opacity: 0.85;
+
+}
+
+
+
+/* =====================================================
+   SENSOR GRID
+===================================================== */
+
+.sensor-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 18px;
+
+}
+
+
+.sensor-card {
+
+    background: white;
+
+    padding: 22px;
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 4px 15px rgba(0,0,0,0.05);
+
+}
+
+
+.sensor-icon {
+
+    font-size: 28px;
+
+    margin-bottom: 15px;
+
+}
+
+
+.sensor-card h3 {
+
+    color: #71808d;
+
+    font-size: 15px;
+
+}
+
+
+.sensor-card strong {
+
+    display: block;
+
+    font-size: 27px;
+
+    margin: 12px 0;
+
+}
+
+
+.normal {
+
+    color: #25a66f;
+
+    font-size: 13px;
+
+}
+
+
+
+/* =====================================================
+   BOTTOM GRID
+===================================================== */
+
+.bottom-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        2fr 1fr;
+
+    gap: 18px;
+
+    margin-top: 20px;
+
+}
+
+
+.info-card {
+
+    background: white;
+
+    padding: 25px;
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 4px 15px rgba(0,0,0,0.05);
+
+}
+
+
+.info-card h2 {
+
+    font-size: 19px;
+
+    margin-bottom: 12px;
+
+}
+
+
+.info-card p {
+
+    color: #71808d;
+
+    line-height: 1.6;
+
+}
+
+
+
+/* =====================================================
+   BUTTONS
+===================================================== */
+
+button {
+
+    border: none;
+
+    cursor: pointer;
+
+}
+
+
+#dashboardFeedButton,
+#feedButton,
+#simulateButton {
+
+    background: #087e9e;
+
+    color: white;
+
+    padding: 11px 18px;
+
+    border-radius: 8px;
+
+    margin-top: 15px;
+
+}
+
+
+#dashboardFeedButton:hover,
+#feedButton:hover,
+#simulateButton:hover {
+
+    background: #06657e;
+
+}
+
+
+
+/* =====================================================
+   OTHER PAGES
+===================================================== */
+
+.page-title {
+
+    margin-top: 20px;
+
+    margin-bottom: 30px;
+
+}
+
+
+.page-title h1 {
+
+    font-size: 30px;
+
+}
+
+
+.page-title p {
+
+    color: #71808d;
+
+    margin-top: 8px;
+
+}
+
+
+.back-button {
+
+    background: transparent;
+
+    color: #087e9e;
+
+    font-size: 15px;
+
+    padding: 5px 0;
+
+    margin-bottom: 20px;
+
+}
+
+
+.back-button:hover {
+
+    text-decoration: underline;
+
+}
+
+
+
+/* =====================================================
+   WATER QUALITY
+===================================================== */
+
+.quality-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 20px;
+
+}
+
+
+.quality-card {
+
+    background: white;
+
+    padding: 25px;
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 4px 15px rgba(0,0,0,0.05);
+
+}
+
+
+.quality-card span {
+
+    display: block;
+
+    color: #71808d;
+
+}
+
+
+.quality-card strong {
+
+    display: block;
+
+    font-size: 28px;
+
+    margin: 15px 0;
+
+}
+
+
+.quality-card small {
+
+    color: #9aa8b2;
+
+}
+
+
+.large-card {
+
+    margin-top: 20px;
+
+}
+
+
+
+/* =====================================================
+   ALERTS
+===================================================== */
+
+.alert {
+
+    background: white;
+
+    padding: 25px;
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 4px 15px rgba(0,0,0,0.05);
+
+}
+
+
+.normal-alert {
+
+    border-left: 5px solid #25a66f;
+
+}
+
+
+.warning-alert {
+
+    border-left: 5px solid #f0ad00;
+
+}
+
+
+.danger-alert {
+
+    border-left: 5px solid #e74c3c;
+
+}
+
+
+.alert h2 {
+
+    margin-bottom: 10px;
+
+}
+
+
+.alert p {
+
+    color: #71808d;
+
+}
+
+
+
+/* =====================================================
+   FEEDING
+===================================================== */
+
+.feeding-card {
+
+    background: white;
+
+    padding: 30px;
+
+    border-radius: 15px;
+
+    margin-bottom: 20px;
+
+    box-shadow:
+        0 4px 15px rgba(0,0,0,0.05);
+
+}
+
+
+.feeding-card h2 {
+
+    margin-bottom: 20px;
+
+}
+
+
+.feeding-row {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+}
+
+
+.feeding-row p {
+
+    color: #71808d;
+
+    margin-top: 7px;
+
+}
+
+
+#feedingStatus {
+
+    color: #25a66f;
+
+    font-weight: bold;
+
+}
+
+
+
+/* =====================================================
+   SIMULATOR
+===================================================== */
+
+.simulator-card {
+
+    background: white;
+
+    padding: 30px;
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 4px 15px rgba(0,0,0,0.05);
+
+}
+
+
+.simulator-card label {
+
+    display: block;
+
+    font-weight: bold;
+
+    margin-bottom: 10px;
+
+}
+
+
+.simulator-card select {
+
+    width: 100%;
+
+    margin-bottom: 10px;
+
+}
+
+
+#simulationResult {
+
+    background: #f3f8fa;
+
+    padding: 25px;
+
+    border-radius: 12px;
+
+    margin-top: 15px;
+
+}
+
+
+#simulationResult h2 {
+
+    margin-bottom: 10px;
+
+}
+
+
+#simulationResult p {
+
+    color: #71808d;
+
+    line-height: 1.6;
+
+}
+
+
+
+/* =====================================================
+   RESPONSIVE DESIGN
+===================================================== */
+
+@media (max-width: 900px) {
+
+    .sidebar {
+
+        width: 200px;
+
+    }
+
+    .main-content {
+
+        margin-left: 200px;
+
+    }
+
+    .sensor-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+}
+
+
+@media (max-width: 650px) {
+
+    .sidebar {
+
+        position: relative;
+
+        width: 100%;
+
+        height: auto;
+
+    }
+
+
+    .main-content {
+
+        margin-left: 0;
+
+        padding: 20px;
+
+    }
+
+
+    .topbar {
+
+        display: block;
+
+    }
+
+
+    .online-status {
+
+        display: inline-block;
+
+        margin-top: 15px;
+
+    }
+
+
+    .sensor-grid,
+    .quality-grid,
+    .bottom-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .feeding-row {
+
+        display: block;
+
+    }
+
+}

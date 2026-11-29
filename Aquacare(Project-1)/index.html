@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AquaCare - Smart Pond Guardian</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+        🐟 AquaCare
+    </div>
+
+    <p class="tagline">
+        Smart Pond Guardian
+    </p>
+
+
+    <nav>
+
+        <button class="nav-button active"
+                data-page="dashboard">
+
+            🏠 Dashboard
+
+        </button>
+
+
+        <button class="nav-button"
+                data-page="water">
+
+            📊 Water Quality
+
+        </button>
+
+
+        <button class="nav-button"
+                data-page="alerts">
+
+            🚨 Alerts
+
+        </button>
+
+
+        <button class="nav-button"
+                data-page="feeding">
+
+            🍽️ Feeding
+
+        </button>
+
+
+        <button class="nav-button"
+                data-page="simulator">
+
+            🧪 Simulator
+
+        </button>
+
+    </nav>
+
+</aside>
+
+
+
+<!-- =====================================================
+     MAIN CONTENT
+===================================================== -->
+
+<main class="main-content">
+
+
+<!-- =====================================================
+     DASHBOARD PAGE
+===================================================== -->
+
+<section id="dashboard" class="page active-page">
+
+
+    <header class="topbar">
+
+        <div>
+
+            <h1>
+                Hello User 👋
+            </h1>
+
+            <p>
+                Monitor your pond and keep your fish healthy.
+            </p>
+
+        </div>
+
+
+        <div class="online-status">
+
+            <span></span>
+
+            Pond Online
+
+        </div>
+
+    </header>
+
+
+
+    <!-- Pond Overview -->
+
+    <div class="page-heading">
+
+        <div>
+
+            <h2>
+                Pond Overview
+            </h2>
+
+            <p>
+                Current pond conditions
+            </p>
+
+        </div>
+
+
+        <select id="pondSelect">
+
+            <option>Pond 01</option>
+
+            <option>Pond 02</option>
+
+            <option>Pond 03</option>
+
+        </select>
+
+    </div>
+
+
+
+    <!-- Health -->
+
+    <div class="health-card">
+
+        <p class="health-title">
+            POND HEALTH
+        </p>
+
+
+        <div class="health-score">
+
+            <span id="healthScore">
+                86
+            </span>
+
+            <small>
+                /100
+            </small>
+
+        </div>
+
+
+        <h3 id="healthStatus">
+            🟢 Healthy
+        </h3>
+
+
+        <p id="healthMessage">
+            Pond conditions are currently stable.
+        </p>
+
+    </div>
+
+
+
+    <!-- Sensor Cards -->
+
+    <div class="sensor-grid">
+
+
+        <div class="sensor-card">
+
+            <div class="sensor-icon">
+                🌡️
+            </div>
+
+            <h3>
+                Temperature
+            </h3>
+
+            <strong>
+
+                <span id="temperature">
+                    28.4
+                </span>
+
+                °C
+
+            </strong>
+
+            <p class="normal">
+                ● Normal
+            </p>
+
+        </div>
+
+
+
+        <div class="sensor-card">
+
+            <div class="sensor-icon">
+                🧪
+            </div>
+
+            <h3>
+                pH Level
+            </h3>
+
+            <strong>
+
+                <span id="ph">
+                    7.3
+                </span>
+
+            </strong>
+
+            <p class="normal">
+                ● Normal
+            </p>
+
+        </div>
+
+
+
+        <div class="sensor-card">
+
+            <div class="sensor-icon">
+                💧
+            </div>
+
+            <h3>
+                Dissolved Oxygen
+            </h3>
+
+            <strong>
+
+                <span id="oxygen">
+                    6.1
+                </span>
+
+                mg/L
+
+            </strong>
+
+            <p class="normal">
+                ● Normal
+            </p>
+
+        </div>
+
+
+
+        <div class="sensor-card">
+
+            <div class="sensor-icon">
+                🌊
+            </div>
+
+            <h3>
+                Water Level
+            </h3>
+
+            <strong>
+
+                <span id="waterLevel">
+                    78
+                </span>
+
+                %
+
+            </strong>
+
+            <p class="normal">
+                ● Normal
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- Bottom Cards -->
+
+    <div class="bottom-grid">
+
+
+        <div class="info-card">
+
+            <h2>
+                💡 AquaCare Recommendation
+            </h2>
+
+            <p id="recommendation">
+
+                Pond conditions are stable.
+                Continue regular monitoring.
+
+            </p>
+
+        </div>
+
+
+
+        <div class="info-card">
+
+            <h2>
+                🍽️ Feeding
+            </h2>
+
+            <p id="dashboardFeedingStatus">
+
+                🟢 Today's feeding completed.
+
+            </p>
+
+            <button id="dashboardFeedButton">
+
+                Mark as Fed
+
+            </button>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     WATER QUALITY PAGE
+===================================================== -->
+
+<section id="water" class="page">
+
+
+    <button class="back-button">
+        ← Back to Dashboard
+    </button>
+
+
+    <div class="page-title">
+
+        <h1>
+            📊 Water Quality
+        </h1>
+
+        <p>
+            Monitor important water parameters.
+        </p>
+
+    </div>
+
+
+    <div class="quality-grid">
+
+
+        <div class="quality-card">
+
+            <span>
+                🌡️ Temperature
+            </span>
+
+            <strong id="waterTemperature">
+                28.4°C
+            </strong>
+
+            <small>
+                Current reading
+            </small>
+
+        </div>
+
+
+
+        <div class="quality-card">
+
+            <span>
+                🧪 pH Level
+            </span>
+
+            <strong id="waterPH">
+                7.3
+            </strong>
+
+            <small>
+                Current reading
+            </small>
+
+        </div>
+
+
+
+        <div class="quality-card">
+
+            <span>
+                💧 Dissolved Oxygen
+            </span>
+
+            <strong id="waterOxygen">
+                6.1 mg/L
+            </strong>
+
+            <small>
+                Current reading
+            </small>
+
+        </div>
+
+
+
+        <div class="quality-card">
+
+            <span>
+                🌊 Water Level
+            </span>
+
+            <strong id="waterLevelQuality">
+                78%
+            </strong>
+
+            <small>
+                Current reading
+            </small>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="info-card large-card">
+
+        <h2>
+            Water Quality Status
+        </h2>
+
+        <p id="waterQualityMessage">
+
+            All monitored parameters are currently
+            within normal conditions.
+
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     ALERTS PAGE
+===================================================== -->
+
+<section id="alerts" class="page">
+
+
+    <button class="back-button">
+        ← Back to Dashboard
+    </button>
+
+
+    <div class="page-title">
+
+        <h1>
+            🚨 Alerts
+        </h1>
+
+        <p>
+            Important pond conditions and warnings.
+        </p>
+
+    </div>
+
+
+    <div id="alertContainer">
+
+        <div class="alert normal-alert">
+
+            <h2>
+                🟢 No Critical Alerts
+            </h2>
+
+            <p>
+                Your pond is currently operating
+                within normal conditions.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FEEDING PAGE
+===================================================== -->
+
+<section id="feeding" class="page">
+
+
+    <button class="back-button">
+        ← Back to Dashboard
+    </button>
+
+
+    <div class="page-title">
+
+        <h1>
+            🍽️ Feeding Manager
+        </h1>
+
+        <p>
+            Manage your daily fish feeding schedule.
+        </p>
+
+    </div>
+
+
+    <div class="feeding-card">
+
+
+        <h2>
+            Today's Feeding
+        </h2>
+
+
+        <div class="feeding-row">
+
+            <div>
+
+                <h3>
+                    Morning Feeding
+                </h3>
+
+                <p>
+                    Scheduled time: 6:00 AM
+                </p>
+
+            </div>
+
+
+            <div id="feedingStatus">
+
+                🟢 Completed
+
+            </div>
+
+        </div>
+
+
+        <button id="feedButton">
+
+            Mark as Fed
+
+        </button>
+
+
+    </div>
+
+
+    <div class="feeding-card">
+
+        <h2>
+            Next Feeding
+        </h2>
+
+        <p>
+            Evening Feeding — 6:00 PM
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     SIMULATOR PAGE
+===================================================== -->
+
+<section id="simulator" class="page">
+
+
+    <button class="back-button">
+        ← Back to Dashboard
+    </button>
+
+
+    <div class="page-title">
+
+        <h1>
+            🧪 Pond Scenario Simulator
+        </h1>
+
+        <p>
+            Simulate different pond conditions.
+        </p>
+
+    </div>
+
+
+    <div class="simulator-card">
+
+
+        <label for="scenario">
+
+            Choose a scenario:
+
+        </label>
+
+
+        <select id="scenario">
+
+
+            <option value="healthy">
+
+                🟢 Healthy Pond
+
+            </option>
+
+
+            <option value="oxygen">
+
+                🔴 Low Dissolved Oxygen
+
+            </option>
+
+
+            <option value="temperature">
+
+                🟡 High Temperature
+
+            </option>
+
+
+            <option value="ph">
+
+                🟠 Abnormal pH
+
+            </option>
+
+
+            <option value="water">
+
+                🔵 Low Water Level
+
+            </option>
+
+
+        </select>
+
+
+        <button id="simulateButton">
+
+            Run Simulation
+
+        </button>
+
+
+        <div id="simulationResult">
+
+            <h2>
+                Ready
+            </h2>
+
+            <p>
+                Select a scenario and run the simulation.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+</main>
+
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
